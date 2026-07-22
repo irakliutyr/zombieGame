@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Zombie Last Stand</title>
+    <meta
+      name="description"
+      content="Браузерная игра, где нужно отбиваться от волн зомби."
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main class="game-shell">
+      <section class="game-panel" aria-label="Zombie Last Stand">
+        <div class="top-hud">
+          <div>
+            <p class="eyebrow">Zombie Last Stand</p>
+            <h1>Отстреливайся до рассвета</h1>
+          </div>
+          <div class="stat-grid" aria-label="Статистика игры">
+            <div class="stat">
+              <span>Очки</span>
+              <strong id="score">0</strong>
+            </div>
+            <div class="stat">
+              <span>Волна</span>
+              <strong id="wave">1</strong>
+            </div>
+            <div class="stat">
+              <span>Патроны</span>
+              <strong id="ammo">12 / 12</strong>
+            </div>
+            <div class="stat">
+              <span>Гранаты</span>
+              <strong id="grenades">1</strong>
+            </div>
+            <div class="stat">
+              <span>Деньги</span>
+              <strong id="cash">$0</strong>
+            </div>
+            <div class="stat">
+              <span>Навыки</span>
+              <strong id="skill-points">0</strong>
+            </div>
+            <div class="stat">
+              <span>Оружие</span>
+              <strong id="weapon">Пистолет</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="game-content">
+          <div class="arena-wrap">
+            <canvas
+              id="game"
+              width="1280"
+              height="720"
+              aria-label="Игровая арена"
+            ></canvas>
+
+            <div class="overlay" id="start-screen">
+              <div class="modal">
+                <p class="eyebrow">Ночь, склад, плохие новости</p>
+                <h2>Зомби идут со всех сторон</h2>
+                <p>
+                  Двигайся, держи дистанцию, копи деньги с боссов и покупай
+                  оружие. Каждая третья волна приводит большого босса.
+                </p>
+                <button id="start-button" type="button">Начать бой</button>
+                <div class="controls">
+                  <span>WASD / стрелки - движение</span>
+                  <span>Мышь - прицел</span>
+                  <span>Клик / пробел - выстрел</span>
+                  <span>R - перезарядка</span>
+                  <span>G - граната</span>
+                  <span>1-4 - выбор оружия</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="overlay is-hidden" id="game-over">
+              <div class="modal">
+                <p class="eyebrow">Смена закончилась</p>
+                <h2>Ты продержался</h2>
+                <p id="final-score">0 очков</p>
+                <button id="restart-button" type="button">Еще раз</button>
+              </div>
+            </div>
+
+            <div class="overlay is-hidden" id="boss-shop-screen">
+              <div class="modal choice-modal">
+                <p class="eyebrow">Босс повержен</p>
+                <h2 id="boss-shop-title">Закупка перед волной</h2>
+                <p id="boss-shop-summary">
+                  Деньги получены. Можно купить оружие или гранаты, а можно
+                  отказаться и идти дальше.
+                </p>
+                <div class="choice-list" id="shop-list"></div>
+                <div class="modal-actions">
+                  <button id="shop-continue-button" type="button">
+                    Готово / отказаться
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="overlay is-hidden" id="skill-screen">
+              <div class="modal choice-modal">
+                <p class="eyebrow">Волна пройдена</p>
+                <h2 id="skill-title">Улучшение навыков</h2>
+                <p id="skill-summary">
+                  Потрать очки развития на навыки или оставь их на потом.
+                </p>
+                <div class="choice-list" id="skill-list"></div>
+                <div class="modal-actions">
+                  <button id="skill-continue-button" type="button">
+                    Следующая волна
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bottom-hud">
+          <div class="bar">
+            <span>Здоровье</span>
+            <div class="meter"><i id="health-bar"></i></div>
+          </div>
+          <div class="bar">
+            <span>Перезарядка</span>
+            <div class="meter meter-cool"><i id="reload-bar"></i></div>
+          </div>
+          <p id="status">Готовься. Они уже близко.</p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
