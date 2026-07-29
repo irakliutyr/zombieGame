@@ -39,6 +39,10 @@
   var rewardSummary = document.querySelector("#reward-summary");
   var bestScoreEl = document.querySelector("#best-score");
   var bestWaveEl = document.querySelector("#best-wave");
+  var touchKeys = document.querySelectorAll(".touch-key");
+  var touchFire = document.querySelector("#touch-fire");
+  var touchGrenade = document.querySelector("#touch-grenade");
+  var touchReload = document.querySelector("#touch-reload");
 
   var arena = { width: 1280, height: 720 };
   var SAVE_KEY = "zombieLastStand.run.v3";
@@ -1926,6 +1930,22 @@
     if (mouse.down || keys.Space) shoot();
   }
 
+  function aimAtNearestZombie() {
+    if (!state.zombies.length) return;
+    var player = state.player;
+    var nearest = state.zombies[0];
+    var nearestDistance = Infinity;
+    state.zombies.forEach(function (zombie) {
+      var distance = (zombie.x - player.x) ** 2 + (zombie.y - player.y) ** 2;
+      if (distance < nearestDistance) {
+        nearest = zombie;
+        nearestDistance = distance;
+      }
+    });
+    mouse.x = nearest.x;
+    mouse.y = nearest.y;
+  }
+
   function updateWave(dt) {
     state.waveTime += dt;
     state.nextSpawn -= dt;
@@ -3046,6 +3066,46 @@
   });
   window.addEventListener("mouseup", function () {
     mouse.down = false;
+  });
+
+  touchKeys.forEach(function (button) {
+    var code = button.dataset.key;
+    function press(event) {
+      event.preventDefault();
+      keys[code] = true;
+      button.setPointerCapture(event.pointerId);
+    }
+    function release(event) {
+      event.preventDefault();
+      keys[code] = false;
+    }
+    button.addEventListener("pointerdown", press);
+    button.addEventListener("pointerup", release);
+    button.addEventListener("pointercancel", release);
+    button.addEventListener("lostpointercapture", function () {
+      keys[code] = false;
+    });
+  });
+
+  touchFire.addEventListener("pointerdown", function (event) {
+    event.preventDefault();
+    aimAtNearestZombie();
+    mouse.down = true;
+    touchFire.setPointerCapture(event.pointerId);
+  });
+  ["pointerup", "pointercancel", "lostpointercapture"].forEach(function (type) {
+    touchFire.addEventListener(type, function () {
+      mouse.down = false;
+    });
+  });
+  touchGrenade.addEventListener("pointerdown", function (event) {
+    event.preventDefault();
+    aimAtNearestZombie();
+    throwGrenade();
+  });
+  touchReload.addEventListener("pointerdown", function (event) {
+    event.preventDefault();
+    startReload();
   });
 
   startButton.addEventListener("click", startGame);
