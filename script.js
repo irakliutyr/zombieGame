@@ -96,9 +96,25 @@
       regen: 0,
       discount: 0,
       turretLife: 1
+    },
+    sapper: {
+      name: "Сапер",
+      mark: "P",
+      color: "#ff784f",
+      desc: "Стартует с гранатами, +18% к взрывам и небольшой щит.",
+      damage: 0,
+      crit: 0,
+      speed: 0,
+      maxHealth: 0,
+      regen: 0,
+      discount: 0,
+      turretLife: 1,
+      explosive: 0.18,
+      startShield: 35,
+      startGrenades: { frag: 2, fire: 1, shock: 0 }
     }
   };
-  var heroOrder = ["soldier", "medic", "engineer", "hunter"];
+  var heroOrder = ["soldier", "medic", "engineer", "hunter", "sapper"];
 
   var weapons = {
     pistol: {
@@ -445,6 +461,7 @@
   function makeInitialState(heroId) {
     var hero = heroes[heroId] || heroes.soldier;
     var baseMaxHealth = 100 + hero.maxHealth;
+    var startGrenades = hero.startGrenades || { frag: 1, fire: 0, shock: 0 };
 
     return {
       running: false,
@@ -478,10 +495,14 @@
       weaponLevels: defaultWeaponLevels(),
       weaponMods: defaultWeaponMods(),
       ammo: weapons.pistol.maxAmmo,
-      grenadeStock: { frag: 1, fire: 0, shock: 0 },
-      grenadeId: "frag",
+      grenadeStock: {
+        frag: startGrenades.frag || 0,
+        fire: startGrenades.fire || 0,
+        shock: startGrenades.shock || 0
+      },
+      grenadeId: startGrenades.fire > 0 ? "fire" : "frag",
       grenadeCooldown: 0,
-      shield: 0,
+      shield: hero.startShield || 0,
       slowTime: 0,
       player: {
         x: arena.width / 2,
@@ -600,7 +621,7 @@
   }
 
   function explosiveMultiplier() {
-    return 1 + skillLevel("explosive") * 0.14;
+    return 1 + (currentHero().explosive || 0) + skillLevel("explosive") * 0.14;
   }
 
   function incomingDamageMultiplier() {
