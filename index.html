@@ -29,6 +29,14 @@
               <strong id="wave">1</strong>
             </div>
             <div class="stat">
+              <span>Арена</span>
+              <strong id="arena-name">Склад</strong>
+            </div>
+            <div class="stat">
+              <span>Событие</span>
+              <strong id="event-name">Обычная</strong>
+            </div>
+            <div class="stat">
               <span>Патроны</span>
               <strong id="ammo">12 / 12</strong>
             </div>
@@ -43,6 +51,10 @@
             <div class="stat">
               <span>Навыки</span>
               <strong id="skill-points">0</strong>
+            </div>
+            <div class="stat">
+              <span>Щит</span>
+              <strong id="shield">0</strong>
             </div>
             <div class="stat">
               <span>Оружие</span>
@@ -63,19 +75,38 @@
             <div class="overlay" id="start-screen">
               <div class="modal">
                 <p class="eyebrow">Ночь, склад, плохие новости</p>
-                <h2>Зомби идут со всех сторон</h2>
+                <h2>Выбери бойца</h2>
                 <p>
                   Двигайся, держи дистанцию, копи деньги с боссов и покупай
                   оружие. Каждая третья волна приводит большого босса.
                 </p>
-                <button id="start-button" type="button">Начать бой</button>
+                <div class="hero-list" id="hero-list"></div>
+                <div class="save-row">
+                  <span>Рекорд: <strong id="best-score">0</strong></span>
+                  <span>Лучшая волна: <strong id="best-wave">0</strong></span>
+                </div>
+                <div class="modal-actions start-actions">
+                  <button id="start-button" type="button">Новая игра</button>
+                  <button id="continue-button" class="secondary" type="button">
+                    Продолжить
+                  </button>
+                  <button
+                    id="reset-save-button"
+                    class="danger-action"
+                    type="button"
+                  >
+                    Сброс
+                  </button>
+                </div>
                 <div class="controls">
                   <span>WASD / стрелки - движение</span>
                   <span>Мышь - прицел</span>
                   <span>Клик / пробел - выстрел</span>
                   <span>R - перезарядка</span>
                   <span>G - граната</span>
-                  <span>1-4 - выбор оружия</span>
+                  <span>Q - смена гранаты</span>
+                  <span>1-6 - выбор оружия</span>
+                  <span>Лут подбирается касанием</span>
                 </div>
               </div>
             </div>
@@ -117,6 +148,22 @@
                 <div class="modal-actions">
                   <button id="skill-continue-button" type="button">
                     Следующая волна
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="overlay is-hidden" id="reward-screen">
+              <div class="modal choice-modal">
+                <p class="eyebrow">Пятая волна</p>
+                <h2 id="reward-title">Выбери награду</h2>
+                <p id="reward-summary">
+                  Каждые 5 волн можно забрать один сильный бонус.
+                </p>
+                <div class="choice-list" id="reward-list"></div>
+                <div class="modal-actions">
+                  <button id="reward-continue-button" type="button">
+                    Пропустить
                   </button>
                 </div>
               </div>
